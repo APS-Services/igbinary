@@ -27,6 +27,10 @@ if (PHP_IGBINARY == "yes") {
       // If they aren't available in ext/apcu, expect them in ../pecl/apcu
       AC_DEFINE('HAVE_APCU_HEADERS_IN_PECL', 1, "Whether or not apcu headers exist only in pecl folder")
     }
+  } else if (CHECK_HEADER_ADD_INCLUDE("ext\\apcu\\apc_serializer.h", "CFLAGS_IGBINARY", configure_module_dirname + "\\apcu-headers")) {
+    // Fork: no APCu next to us, so take APCu's serializer header we carry (ABI "0", the same in APCu v5.1.28 and master).
+    // shortcut: until APCu has a release that builds for PHP 8.6, then require ext-apcu again and drop apcu-headers\
+    AC_DEFINE('HAVE_APCU_SUPPORT', 1, "Whether to enable apcu support");
   }
   var old_conf_dir = configure_module_dirname;
   var php_igbinary_src_files;
