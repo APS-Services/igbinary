@@ -53,6 +53,15 @@ class S implements SessionHandlerInterface {
     public function gc($time): int {
         return 0;
     }
+
+    // PHP 8.6 warns about a SessionHandlerInterface without these two (required in PHP 9.0)
+    public function create_sid(): string {
+        return 'igbinary047';
+    }
+
+    public function validateId($id): bool {
+        return true;
+    }
 }
 
 class Foo {
