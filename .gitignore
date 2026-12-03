@@ -1,6 +1,11 @@
+*~
+*.tmp
 *.swp
 *.lo
 *.la
+*.gcda
+*.gcno
+*.info
 *.tgz
 *.dep
 .deps
@@ -50,8 +55,10 @@ cscope.out
 tests/*.out
 tests/*.php
 tests/*.mem
+tests/*.mem.core*
 tests/*.diff
 tests/*.log
 tests/*.exp
 tests/*.sh
 tmp-php.ini
+local
